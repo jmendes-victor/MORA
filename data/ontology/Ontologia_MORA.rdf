@@ -1,0 +1,787 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/mille/ontologies/2025/8/untitled-ontology-13"
+         xmlns="http://www.semanticweb.org/mille/ontologies/2025/8/untitled-ontology-13#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/mille/ontologies/2025/8/untitled-ontology-13"/>
+
+<owl:ObjectProperty rdf:about="#administers">
+  <rdfs:domain rdf:resource="#HealthcareProfessional"/>
+  <rdfs:range rdf:resource="#Treatment"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#affects">
+  <rdfs:domain rdf:resource="#Tuberculosis"/>
+  <rdfs:range rdf:resource="#AnatomicalLocation"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#associatedWith">
+  <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+  <rdfs:domain rdf:resource="#Tuberculosis"/>
+  <rdfs:range rdf:resource="#RiskFactor"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#causedBy">
+  <rdfs:domain rdf:resource="#Tuberculosis"/>
+  <rdfs:range rdf:resource="#EtiologicalAgent"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#diagnosedBy">
+  <rdfs:domain rdf:resource="#Tuberculosis"/>
+  <rdfs:range rdf:resource="#Diagnosis"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#diagnosedWith">
+  <rdfs:domain rdf:resource="#Patient"/>
+  <rdfs:range rdf:resource="#Tuberculosis"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#has">
+  <rdfs:domain rdf:resource="#Patient"/>
+  <rdfs:range rdf:resource="#RiskFactor"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasDiagnosis">
+  <rdfs:domain rdf:resource="#Patient"/>
+  <rdfs:range rdf:resource="#Diagnosis"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasDrug">
+  <rdfs:domain rdf:resource="#TherapeuticRegimen"/>
+  <rdfs:range rdf:resource="#AntiTuberculosisDrug"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasStrategy">
+  <rdfs:domain rdf:resource="#Treatment"/>
+  <rdfs:range rdf:resource="#TreatmentStrategy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isPerformedBy">
+  <owl:inverseOf rdf:resource="#performs"/>
+  <rdfs:domain rdf:resource="#Diagnosis"/>
+  <rdfs:range rdf:resource="#HealthcareProfessional"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#performs">
+  <rdfs:domain rdf:resource="#HealthcareProfessional"/>
+  <rdfs:range rdf:resource="#Diagnosis"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#manifests">
+  <rdfs:domain rdf:resource="#Symptom"/>
+  <rdfs:range rdf:resource="#ActiveTuberculosis"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#presents">
+  <rdfs:domain rdf:resource="#Patient"/>
+  <rdfs:range rdf:resource="#Symptom"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#preventedBy">
+  <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+  <rdfs:domain rdf:resource="#Tuberculosis"/>
+  <rdfs:range rdf:resource="#Prevention"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#resistantTo">
+  <rdfs:domain rdf:resource="#DrugResistantTuberculosis"/>
+  <rdfs:range rdf:resource="#AntiTuberculosisDrug"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#treatedBy">
+  <rdfs:domain rdf:resource="#Patient"/>
+  <rdfs:range rdf:resource="#HealthcareProfessional"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#treatedWith">
+  <rdfs:domain rdf:resource="#Tuberculosis"/>
+  <rdfs:range rdf:resource="#Treatment"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#description">
+  <rdfs:domain rdf:resource="#AnatomicalLocation"/>
+  <rdfs:domain rdf:resource="#AntiTuberculosisDrug"/>
+  <rdfs:domain rdf:resource="#Diagnosis"/>
+  <rdfs:domain rdf:resource="#EtiologicalAgent"/>
+  <rdfs:domain rdf:resource="#Prevention"/>
+  <rdfs:domain rdf:resource="#RiskFactor"/>
+  <rdfs:domain rdf:resource="#Symptom"/>
+  <rdfs:domain rdf:resource="#Treatment"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#diagnosisDate">
+  <rdfs:domain rdf:resource="#Diagnosis"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#drugDosage">
+  <rdfs:domain rdf:resource="#AntiTuberculosisDrug"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#drugName">
+  <rdfs:domain rdf:resource="#AntiTuberculosisDrug"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isTransmissible">
+  <rdfs:domain rdf:resource="#ActiveTuberculosis"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#patientAge">
+  <rdfs:domain rdf:resource="#Patient"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#patientGender">
+  <rdfs:domain rdf:resource="#Patient"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#patientName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Patient"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#professionalName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#HealthcareProfessional"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#scientificName">
+  <rdfs:domain rdf:resource="#EtiologicalAgent"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#severityLevel">
+  <rdfs:domain rdf:resource="#Symptom"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#startDate">
+  <rdfs:domain rdf:resource="#Treatment"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#symptomName">
+  <rdfs:domain rdf:resource="#Symptom"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#testResult">
+  <rdfs:domain rdf:resource="#LaboratoryDiagnosis"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#treatmentDuration">
+  <rdfs:domain rdf:resource="#TherapeuticRegimen"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#HealthcareProfessional">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#administers"/>
+      <owl:someValuesFrom rdf:resource="#Treatment"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#performs"/>
+      <owl:someValuesFrom rdf:resource="#Diagnosis"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Treatment"/>
+
+<owl:Class rdf:about="#Tuberculosis">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Disease"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#causedBy"/>
+          <owl:someValuesFrom rdf:resource="#MycobacteriumTuberculosis"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Disease"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#diagnosedBy"/>
+      <owl:someValuesFrom rdf:resource="#Diagnosis"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#treatedWith"/>
+      <owl:someValuesFrom rdf:resource="#Treatment"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#causedBy"/>
+      <owl:onClass rdf:resource="#EtiologicalAgent"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#AnatomicalLocation"/>
+
+<owl:Class rdf:about="#RiskFactor"/>
+
+<owl:Class rdf:about="#EtiologicalAgent"/>
+
+<owl:Class rdf:about="#Diagnosis"/>
+
+<owl:Class rdf:about="#Patient">
+  <rdfs:subClassOf rdf:resource="#Person"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#diagnosedWith"/>
+      <owl:someValuesFrom rdf:resource="#Tuberculosis"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#TherapeuticRegimen">
+  <rdfs:subClassOf rdf:resource="#Treatment"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasDrug"/>
+      <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#AntiTuberculosisDrug">
+  <rdfs:subClassOf rdf:resource="#Treatment"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TreatmentStrategy">
+  <rdfs:subClassOf rdf:resource="#Treatment"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Symptom"/>
+
+<owl:Class rdf:about="#ActiveTuberculosis">
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Tuberculosis"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#manifests"/>
+          <owl:someValuesFrom rdf:resource="#Symptom"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isTransmissible"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <owl:disjointWith rdf:resource="#LatentTuberculosisInfection_LTBI"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Prevention">
+  <owl:disjointWith rdf:resource="#Treatment"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DrugResistantTuberculosis">
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Tuberculosis"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#manifests"/>
+          <owl:someValuesFrom rdf:resource="#Symptom"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#resistantTo"/>
+      <owl:someValuesFrom rdf:resource="#AntiTuberculosisDrug"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <owl:disjointWith rdf:resource="#LatentTuberculosisInfection_LTBI"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LaboratoryDiagnosis">
+  <rdfs:subClassOf rdf:resource="#Diagnosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LatentTuberculosisInfection_LTBI">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Tuberculosis"/>
+        <owl:Class>
+          <owl:complementOf>
+            <owl:Restriction>
+              <owl:onProperty rdf:resource="#manifests"/>
+              <owl:someValuesFrom rdf:resource="#Symptom"/>
+            </owl:Restriction>
+          </owl:complementOf>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Tuberculosis"/>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#affects"/>
+          <owl:someValuesFrom rdf:resource="#Lung"/>
+        </owl:Restriction>
+      </owl:complementOf>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#has"/>
+      <owl:someValuesFrom rdf:resource="#RiskFactor"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#AlcoholAbuse">
+  <rdfs:subClassOf rdf:resource="#RiskFactor"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Asthenia">
+  <rdfs:subClassOf rdf:resource="#SystemicSymptom"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SystemicSymptom">
+  <rdfs:subClassOf rdf:resource="#Symptom"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BCGVaccine">
+  <rdfs:subClassOf rdf:resource="#Prevention"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BasicRegimen">
+  <rdfs:subClassOf rdf:resource="#TherapeuticRegimen"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BoneTuberculosis">
+  <rdfs:subClassOf rdf:resource="#ExtrapulmonaryTuberculosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ExtrapulmonaryTuberculosis">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ActiveTuberculosis"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#affects"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:complementOf rdf:resource="#Lung"/>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#ActiveTuberculosis"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#affects"/>
+      <owl:someValuesFrom rdf:resource="#AnatomicalLocation"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Brain">
+  <rdfs:subClassOf rdf:resource="#AnatomicalLocation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ChestPain">
+  <rdfs:subClassOf rdf:resource="#RespiratorySymptom"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RespiratorySymptom">
+  <rdfs:subClassOf rdf:resource="#Symptom"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#affects"/>
+      <owl:someValuesFrom rdf:resource="#Lung"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <owl:disjointWith rdf:resource="#SystemicSymptom"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ChestXRay">
+  <rdfs:subClassOf rdf:resource="#ImagingDiagnosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ImagingDiagnosis">
+  <rdfs:subClassOf rdf:resource="#Diagnosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ClinicalDiagnosis">
+  <rdfs:subClassOf rdf:resource="#Diagnosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Cough">
+  <rdfs:subClassOf rdf:resource="#RespiratorySymptom"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CoughHygiene">
+  <rdfs:subClassOf rdf:resource="#Prevention"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Culture">
+  <rdfs:subClassOf rdf:resource="#LaboratoryDiagnosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CutaneousTuberculosis">
+  <rdfs:subClassOf rdf:resource="#ExtrapulmonaryTuberculosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Diabetes">
+  <rdfs:subClassOf rdf:resource="#RiskFactor"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DirectlyObservedTreatment_DOT">
+  <rdfs:subClassOf rdf:resource="#TreatmentStrategy"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Disease"/>
+
+<owl:Class rdf:about="#DrugSusceptibilityTest">
+  <rdfs:subClassOf rdf:resource="#LaboratoryDiagnosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DryCough">
+  <rdfs:subClassOf rdf:resource="#RespiratorySymptom"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Ethambutol">
+  <rdfs:subClassOf rdf:resource="#AntiTuberculosisDrug"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EveningFever">
+  <rdfs:subClassOf rdf:resource="#SystemicSymptom"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ExtensivelyDrugResistantTuberculosis_XDR-TB">
+  <rdfs:subClassOf rdf:resource="#DrugResistantTuberculosis"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#treatedWith"/>
+      <owl:someValuesFrom rdf:resource="#RegimenForXDR_TB"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#RegimenForXDR_TB">
+  <rdfs:subClassOf rdf:resource="#TherapeuticRegimen"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Lung">
+  <rdfs:subClassOf rdf:resource="#AnatomicalLocation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Fatigue">
+  <rdfs:subClassOf rdf:resource="#SystemicSymptom"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Fever">
+  <rdfs:subClassOf rdf:resource="#SystemicSymptom"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HIV_AIDS">
+  <rdfs:subClassOf rdf:resource="#RiskFactor"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Person"/>
+
+<owl:Class rdf:about="#HouseholdContact">
+  <rdfs:subClassOf rdf:resource="#RiskFactor"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IGRA">
+  <rdfs:subClassOf rdf:resource="#LaboratoryDiagnosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Immunosuppression">
+  <rdfs:subClassOf rdf:resource="#RiskFactor"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Isoniazid">
+  <rdfs:subClassOf rdf:resource="#AntiTuberculosisDrug"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Kidney">
+  <rdfs:subClassOf rdf:resource="#AnatomicalLocation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LTBITreatment">
+  <rdfs:subClassOf rdf:resource="#Prevention"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LymphNode">
+  <rdfs:subClassOf rdf:resource="#AnatomicalLocation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LymphaticTuberculosis">
+  <rdfs:subClassOf rdf:resource="#ExtrapulmonaryTuberculosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Malnutrition">
+  <rdfs:subClassOf rdf:resource="#RiskFactor"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MeningealTuberculosis">
+  <rdfs:subClassOf rdf:resource="#ExtrapulmonaryTuberculosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MiliaryTuberculosis">
+  <rdfs:subClassOf rdf:resource="#ExtrapulmonaryTuberculosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MultidrugResistantTuberculosis_MDR-TB">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#DrugResistantTuberculosis"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#resistantTo"/>
+          <owl:someValuesFrom rdf:resource="#Isoniazid"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#resistantTo"/>
+          <owl:someValuesFrom rdf:resource="#Rifampicin"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#DrugResistantTuberculosis"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#treatedWith"/>
+      <owl:someValuesFrom rdf:resource="#RegimenForMDR_TB"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Rifampicin">
+  <rdfs:subClassOf rdf:resource="#AntiTuberculosisDrug"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RegimenForMDR_TB">
+  <rdfs:subClassOf rdf:resource="#TherapeuticRegimen"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MycobacteriumTuberculosis">
+  <rdfs:subClassOf rdf:resource="#EtiologicalAgent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NightSweats">
+  <rdfs:subClassOf rdf:resource="#SystemicSymptom"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ProductiveCough">
+  <rdfs:subClassOf rdf:resource="#RespiratorySymptom"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  <rdf:type rdf:resource="#ProductiveCough"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PulmonaryTuberculosis">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#ActiveTuberculosis"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#affects"/>
+          <owl:allValuesFrom rdf:resource="#Lung"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#ActiveTuberculosis"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#affects"/>
+      <owl:onClass rdf:resource="#Lung"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Pyrazinamide">
+  <rdfs:subClassOf rdf:resource="#AntiTuberculosisDrug"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RapidMolecularTest">
+  <rdfs:subClassOf rdf:resource="#LaboratoryDiagnosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RenalTuberculosis">
+  <rdfs:subClassOf rdf:resource="#ExtrapulmonaryTuberculosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RoomVentilation">
+  <rdfs:subClassOf rdf:resource="#Prevention"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SecondLineDrug">
+  <rdfs:subClassOf rdf:resource="#AntiTuberculosisDrug"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Skin">
+  <rdfs:subClassOf rdf:resource="#AnatomicalLocation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Spine">
+  <rdfs:subClassOf rdf:resource="#AnatomicalLocation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SputumSmearMicroscopy">
+  <rdfs:subClassOf rdf:resource="#LaboratoryDiagnosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SunlightExposure">
+  <rdfs:subClassOf rdf:resource="#Prevention"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TobaccoUse">
+  <rdfs:subClassOf rdf:resource="#RiskFactor"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TuberculinSkinTest">
+  <rdfs:subClassOf rdf:resource="#LaboratoryDiagnosis"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WeightLoss">
+  <rdfs:subClassOf rdf:resource="#SystemicSymptom"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Patient_001">
+  <rdf:type rdf:resource="#Patient"/>
+  <manifests rdf:resource="#ProductiveCough"/>
+  <isTransmissible rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isTransmissible>
+  <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">49.0</patientAge>
+  <patientGender rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Male</patientGender>
+  <symptomName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fever</symptomName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MycobacteriumTuberculosis_001">
+  <rdf:type rdf:resource="#MycobacteriumTuberculosis"/>
+  <scientificName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mycobacterium tuberculosis</scientificName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Isoniazid_001">
+  <rdf:type rdf:resource="#Isoniazid"/>
+  <drugName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Isoniazid</drugName>
+  <drugDosage rdf:datatype="http://www.w3.org/2001/XMLSchema#string">300 mg daily</drugDosage>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicRegimen_001">
+  <rdf:type rdf:resource="#BasicRegimen"/>
+  <hasDrug rdf:resource="#Isoniazid_001"/>
+  <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-01-01</startDate>
+  <treatmentDuration rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">180</treatmentDuration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#LaboratoryDiagnosis_001">
+  <rdf:type rdf:resource="#LaboratoryDiagnosis"/>
+  <diagnosisDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-09-15</diagnosisDate>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HealthcareProfessional_001">
+  <rdf:type rdf:resource="#HealthcareProfessional"/>
+  <administers rdf:resource="#BasicRegimen_001"/>
+  <performs rdf:resource="#LaboratoryDiagnosis_001"/>
+  <professionalName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dr. Maria Silva</professionalName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tuberculosis_001">
+  <rdf:type rdf:resource="#Tuberculosis"/>
+  <causedBy rdf:resource="#MycobacteriumTuberculosis_001"/>
+  <diagnosedBy rdf:resource="#LaboratoryDiagnosis_001"/>
+  <treatedWith rdf:resource="#BasicRegimen_001"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Patient_002">
+  <rdf:type rdf:resource="#Patient"/>
+  <diagnosedWith rdf:resource="#Tuberculosis_001"/>
+  <treatedBy rdf:resource="#HealthcareProfessional_001"/>
+  <patientName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Carlos Pereira</patientName>
+  <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">35.0</patientAge>
+  <patientGender rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Male</patientGender>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#['João Silva']">
+  <rdf:type rdf:resource="#Patient"/>
+  <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">42.0</patientAge>
+  <patientGender rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M</patientGender>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#['Maria Santos']">
+  <rdf:type rdf:resource="#Patient"/>
+  <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">28.0</patientAge>
+  <patientGender rdf:datatype="http://www.w3.org/2001/XMLSchema#string">F</patientGender>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#['Pedro Costa']">
+  <rdf:type rdf:resource="#Patient"/>
+  <patientAge rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">55.0</patientAge>
+  <patientGender rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M</patientGender>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Symptom_Persistent_Cough">
+  <rdf:type rdf:resource="#Symptom"/>
+  <symptomName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Persistent Cough</symptomName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Symptom_Chest_Pain">
+  <rdf:type rdf:resource="#Symptom"/>
+  <symptomName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chest Pain</symptomName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Symptom_Night_Sweats">
+  <rdf:type rdf:resource="#Symptom"/>
+  <symptomName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Night Sweats</symptomName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AntiTuberculosisDrug_Isoniazid">
+  <rdf:type rdf:resource="#AntiTuberculosisDrug"/>
+  <drugName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Isoniazid</drugName>
+  <drugDosage rdf:datatype="http://www.w3.org/2001/XMLSchema#string">300mg</drugDosage>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AntiTuberculosisDrug_Rifampicin">
+  <rdf:type rdf:resource="#AntiTuberculosisDrug"/>
+  <drugName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rifampicin</drugName>
+  <drugDosage rdf:datatype="http://www.w3.org/2001/XMLSchema#string">600mg</drugDosage>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AntiTuberculosisDrug_Pyrazinamide">
+  <rdf:type rdf:resource="#AntiTuberculosisDrug"/>
+  <drugName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pyrazinamide</drugName>
+  <drugDosage rdf:datatype="http://www.w3.org/2001/XMLSchema#string">25mg/kg</drugDosage>
+</owl:NamedIndividual>
+
+<rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+
+
+</rdf:RDF>
